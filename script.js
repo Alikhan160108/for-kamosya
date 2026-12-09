@@ -646,7 +646,7 @@
   }
 
   /* ================= ЗАДАНИЕ 5: СОБЕРИ ФРАЗУ ================= */
-  const PHRASE = ['Камося,', 'ты', 'мне', 'очень', 'нравишься'];
+  const PHRASE = ['Камося,', 'я', 'тебя', 'люблю'];
 
   inits.q5 = () => {
     resetDone('q5');
@@ -683,8 +683,8 @@
     const words = $$('.word', answer).map((w) => w.textContent);
     if (words.length < PHRASE.length) return;
 
-    // Засчитываем любой порядок, где имя в начале, а «нравишься» — в конце
-    const ok = words[0] === PHRASE[0] && words[words.length - 1] === 'нравишься';
+    // Засчитываем любой порядок, где имя в начале, а «люблю» — в конце
+    const ok = words[0] === PHRASE[0] && words[words.length - 1] === PHRASE[PHRASE.length - 1];
     if (ok) {
       answer.classList.add('correct');
       complete('q5');

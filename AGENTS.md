@@ -29,4 +29,7 @@
 - Звуки генерируются через Web Audio API, кнопка 🔊/🔇 в шапке.
 
 ## Публикация
-- Отдельный новый репозиторий и своя ссылка на GitHub Pages (старый `for-her` не трогаем).
+- **Репозиторий**: [Alikhan160108/for-kamosya](https://github.com/Alikhan160108/for-kamosya)
+- **Ссылка на сайт**: https://alikhan160108.github.io/for-kamosya/
+- **Ответ на входе**: `камося`
+- Старый сайт `hamoodhadida/for-her` — отдельный проект, его не трогаем.

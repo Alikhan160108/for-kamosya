@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Секретик 🔒</title>
+  <meta name="description" content="Маленькое приключение для одного особенного человека">
+  <meta property="og:title" content="Для одного особенного человека ✨">
+  <meta property="og:description" content="Пройди 5 заданий — в конце тебя ждёт кое-что важное">
+  <meta name="theme-color" content="#120f2e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- ===== Вход ===== -->
+  <section id="gate" class="gate">
+    <div class="card gate-card">
+      <div class="gate-icon">🔒</div>
+      <h1 class="hand">Секретный сайт</h1>
+      <p>Он сделан только для одного человека.<br>Чтобы войти, ответь на вопрос:</p>
+      <p class="gate-q">Как я тебя называю?</p>
+      <form id="gateForm" autocomplete="off">
+        <input id="gateInput" type="text" placeholder="Напиши здесь…" aria-label="Ответ" maxlength="30">
+        <button type="submit" class="btn btn-primary">Войти</button>
+      </form>
+      <p id="gateHint" class="hint" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ===== Приложение ===== -->
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <div class="progress" id="progress" aria-label="Прогресс заданий"></div>
+      <button id="soundBtn" class="icon-btn" aria-label="Звук">🔊</button>
+    </header>
+
+    <main class="stage">
+
+      <!-- Интро -->
+      <section class="screen" id="intro">
+        <div class="card center">
+          <div class="big-emoji float">👋</div>
+          <h2 class="hand title">Камося, привет!</h2>
+          <p>Я сделал для тебя маленькое приключение.</p>
+          <p>Тут <b>5 заданий</b>. Они простые и, надеюсь, милые.<br>А в самом конце тебя ждёт <b>кое-что важное</b>.</p>
+          <p class="muted">Совет: включи звук 🔊</p>
+          <button class="btn btn-primary" data-go="q1">Поехали ✨</button>
+        </div>
+      </section>
+
+      <!-- Задание 1 -->
+      <section class="screen" id="q1">
+        <div class="card">
+          <span class="tag">Задание 1 из 5</span>
+          <h2 class="hand title">Поймай звёздочки</h2>
+          <p>Нажимай на звёздочки, пока они не исчезли. Нужно поймать <b>10</b>.</p>
+          <div class="counter">Поймано: <b id="starCount">0</b> / 10</div>
+          <div class="star-field" id="starField">
+            <button class="btn btn-primary start-btn" id="starStart">Начать</button>
+          </div>
+          <div class="done" hidden>
+            <p>Ты поймала все десять! Но самая яркая звёздочка тут — это ты 🌟</p>
+            <button class="btn btn-primary" data-go="q2">Дальше →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Задание 2 -->
+      <section class="screen" id="q2">
+        <div class="card">
+          <span class="tag">Задание 2 из 5</span>
+          <h2 class="hand title">Найди пары</h2>
+          <p>Открывай карточки и находи одинаковые.</p>
+          <div class="counter">Ходов: <b id="memMoves">0</b></div>
+          <div class="memory" id="memory"></div>
+          <div class="done" hidden>
+            <p>Отлично! Мы с тобой тоже неплохая пара… ну, мне так кажется 🙈</p>
+            <button class="btn btn-primary" data-go="q3">Дальше →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Задание 3 -->
+      <section class="screen" id="q3">
+        <div class="card">
+          <span class="tag">Задание 3 из 5</span>
+          <h2 class="hand title">Сотри и узнай</h2>
+          <p>Под каждым слоем спрятано то, что я давно хотел тебе сказать. Сотри пальцем или мышкой.</p>
+          <div class="scratch-list">
+            <div class="scratch"><p>Твоя улыбка — моя любимая вещь на свете</p><canvas></canvas></div>
+            <div class="scratch"><p>Когда ты мне пишешь, я улыбаюсь как дурачок</p><canvas></canvas></div>
+            <div class="scratch"><p>Ты намного красивее, чем сама думаешь</p><canvas></canvas></div>
+          </div>
+          <div class="done" hidden>
+            <p>Всё это правда. Каждое слово 💛</p>
+            <button class="btn btn-primary" data-go="q4">Дальше →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Задание 4 -->
+      <section class="screen" id="q4">
+        <div class="card">
+          <span class="tag">Задание 4 из 5</span>
+          <h2 class="hand title">Мини-тест</h2>
+          <p>Угадай, что творится у меня в голове.</p>
+          <div class="quiz" id="quiz"></div>
+          <div class="done" hidden>
+            <p>Тест пройден на 100%. Похоже, ты знаешь меня лучше, чем я думал 😌</p>
+            <button class="btn btn-primary" data-go="q5">Последнее задание →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Задание 5 -->
+      <section class="screen" id="q5">
+        <div class="card">
+          <span class="tag">Задание 5 из 5</span>
+          <h2 class="hand title">Собери фразу</h2>
+          <p>Нажимай на слова по порядку, чтобы собрать фразу. Если ошиблась, нажми на слово ещё раз, и оно вернётся обратно.</p>
+          <div class="phrase" id="phraseAnswer" aria-live="polite"></div>
+          <div class="words" id="phrasePool"></div>
+          <p id="phraseHint" class="hint"></p>
+          <div class="done" hidden>
+            <p class="hand reveal">Камося, ты мне очень нравишься.</p>
+            <p>Вот. Я это сказал 😳<br>Но это ещё не всё…</p>
+            <button class="btn btn-primary" data-go="final">Открыть главное 💌</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Финал -->
+      <section class="screen" id="final">
+        <div class="card letter">
+          <div class="seal">💌</div>
+          <p class="hand letter-hi">Камося,</p>
+          <p>спасибо, что прошла всё до конца. Я делал этот сайт и всё время думал о тебе.</p>
+          <p>Мне очень хорошо, когда ты рядом. С тобой легко, весело и спокойно, а когда тебя нет, я жду, когда ты напишешь.</p>
+          <p>Поэтому я хочу спросить тебя о самом важном…</p>
+          <h2 class="hand question">Будешь моей девушкой?</h2>
+          <div class="arena" id="arena">
+            <button class="btn btn-yes" id="yesBtn">Да 💛</button>
+            <button class="btn btn-no" id="noBtn">Нет</button>
+          </div>
+          <button class="link-btn" id="thinkBtn" hidden>Мне нужно немного подумать</button>
+        </div>
+      </section>
+
+      <!-- Ответ: да -->
+      <section class="screen" id="yes">
+        <div class="card center">
+          <div class="big-emoji float">🥹</div>
+          <h2 class="hand title huge">УРААА!</h2>
+          <p>Ты только что сделала меня самым счастливым человеком.</p>
+          <p>Обещаю заботиться о тебе, смешить тебя и всегда быть рядом 💛</p>
+          <button class="btn btn-primary" id="tgYes">Ответить мне «Да» в Telegram ✈️</button>
+          <p class="signature hand" id="signYes"></p>
+        </div>
+      </section>
+
+      <!-- Ответ: подумать -->
+      <section class="screen" id="think">
+        <div class="card center">
+          <div class="big-emoji">🌙</div>
+          <h2 class="hand title">Конечно</h2>
+          <p>Думай сколько нужно, я подожду. Спасибо, что прошла этот квест до конца, для меня это уже очень много значит.</p>
+          <button class="btn btn-primary" id="tgThink">Написать мне в Telegram ✈️</button>
+          <button class="link-btn" data-go="final">Вернуться к вопросу</button>
+          <p class="signature hand" id="signThink"></p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="foot">
+      <button class="link-btn small" id="resetBtn">начать заново</button>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

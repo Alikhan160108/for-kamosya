@@ -272,6 +272,16 @@
 
   const inits = {};
 
+  // Панели «задание пройдено» выносим из карточек на уровень приложения,
+  // чтобы они всплывали снизу поверх экрана и не удлиняли страницу
+  const doneEls = {};
+  QUEST_IDS.forEach((id) => {
+    const el = $(`#${id} .done`);
+    el.hidden = true;
+    doneEls[id] = el;
+    app.appendChild(el);
+  });
+
   function show(id) {
     // Нельзя перепрыгнуть вперёд: финал открывается только после всех заданий
     const idx = ORDER.indexOf(id);
@@ -283,10 +293,11 @@
     if ((id === 'yes' || id === 'think') && !state.answer) id = 'final';
 
     $$('.screen').forEach((s) => s.classList.toggle('active', s.id === id));
+    Object.values(doneEls).forEach((el) => { el.hidden = true; });
     state.screen = id;
     saveState();
     renderProgress();
-    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+    $('.stage').scrollTop = 0;
     if (inits[id]) inits[id]();
   }
 
@@ -305,13 +316,11 @@
     renderProgress();
     sfx.win();
     celebrate();
-    const done = $(`#${id} .done`);
-    done.hidden = false;
-    setTimeout(() => done.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' }), 150);
+    if (state.screen === id) doneEls[id].hidden = false;
   }
 
   function resetDone(id) {
-    $(`#${id} .done`).hidden = true;
+    doneEls[id].hidden = true;
   }
 
   /* ================= ЗАДАНИЕ 1: ЗВЁЗДОЧКИ ================= */
@@ -498,6 +507,11 @@
     let last = null;
     let moves = 0;
 
+    // Пока палец на карточке, браузер не должен ничего листать или зумить
+    const block = (e) => e.preventDefault();
+    canvas.addEventListener('touchstart', block, { passive: false });
+    canvas.addEventListener('touchmove', block, { passive: false });
+
     const pos = (e) => {
       const r = canvas.getBoundingClientRect();
       return { x: e.clientX - r.left, y: e.clientY - r.top };
@@ -541,7 +555,7 @@
         const r = box.getBoundingClientRect();
         burst(r.left + r.width / 2, r.top + r.height / 2, 14);
         if ($$('#q3 .scratch').every((b) => b.classList.contains('revealed'))) {
-          setTimeout(() => complete('q3'), 500);
+          setTimeout(() => complete('q3'), 1200); // даём дочитать последний комплимент
         }
       }
     }
@@ -607,6 +621,7 @@
         sfx.good();
         $$('.quiz-opt', opts).forEach((o) => { o.disabled = true; });
         b.classList.add('picked');
+        opts.classList.add('answered');
 
         const react = document.createElement('div');
         react.className = 'quiz-react';
@@ -727,7 +742,9 @@
     const maxY = Math.max(0, ar.height - no.offsetHeight);
 
     // Итоговый размер «Да» после увеличения (считаем сами: transform ещё анимируется)
-    const scale = Math.min(1 + noTries * 0.1, 1.5);
+    // «Да» растёт, но так, чтобы сверху или снизу всегда оставалось место для «Нет»
+    const roomScale = (ar.height - 2 * no.offsetHeight - 16) / yes.offsetHeight;
+    const scale = Math.max(1, Math.min(1 + noTries * 0.1, 1.5, roomScale));
     yes.style.transform = `scale(${scale})`;
     const yesCx = yes.offsetLeft + yes.offsetWidth / 2;
     const yesCy = yes.offsetTop + yes.offsetHeight / 2;

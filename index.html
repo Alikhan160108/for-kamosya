@@ -36,7 +36,10 @@
   <div id="app" class="app" hidden>
     <header class="topbar">
       <div class="progress" id="progress" aria-label="Прогресс заданий"></div>
-      <button id="soundBtn" class="icon-btn" aria-label="Звук">🔊</button>
+      <div class="top-actions">
+        <button id="resetBtn" class="icon-btn subtle" aria-label="Начать заново" title="Начать заново">↺</button>
+        <button id="soundBtn" class="icon-btn" aria-label="Звук">🔊</button>
+      </div>
     </header>
 
     <main class="stage">
@@ -176,10 +179,6 @@
       </section>
 
     </main>
-
-    <footer class="foot">
-      <button class="link-btn small" id="resetBtn">начать заново</button>
-    </footer>
   </div>
 
   <script src="script.js"></script>
